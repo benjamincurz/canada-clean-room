@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Can-Trol Environmental Systems - Leading supplier of clean rooms, environmental chambers, and stability chambers in Canada">
+    <title>Can-Trol Environmental Systems | Clean Rooms & Environmental Chambers</title>
+    <style>
+        :root {
+            --primary: #0069b0;  /* Blue */
+            --secondary: #b70045; /* Red */
+            --accent: #ffffff;   /* White accent */
+            --light: #f8f9fa;
+            --dark: #333333;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        header {
+            background: var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--text-light);
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--secondary);
+        }
+        .hero {
+            background: linear-gradient(rgba(0,105,176,0.8), rgba(0,105,176,0.8)), url('https://cantrolenvironmental.com/wp-content/uploads/2025/06/modern-cleanroom-with-observation-window-emergency-button-and-grey-epoxy-floor-finish.webp');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 8rem 0;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        .btn:hover {
+            background: #9c003a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(183,0,69,0.3);
+        }
+        section {
+            padding: 5rem 0;
+        }
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            color: var(--primary);
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+        .about-img {
+            display: block;
+            width: 100%;
+            max-width: 1000px;
+            margin: 3rem auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+        .service-card {
+            background: var(--light);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--secondary);
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        .service-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        .about-block {
+            background: var(--light);
+            padding: 4rem;
+            border-radius: 8px;
+            margin: 3rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .about-block p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        .contact-block {
+            background: var(--light);
+            padding: 4rem;
+            border-radius: 8px;
+            margin: 3rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .contact-info {
+            margin: 2rem 0;
+            font-size: 1.2rem;
+        }
+        .contact-info p {
+            margin-bottom: 1rem;
+        }
+        .map {
+            height: 450px;
+            margin: 3rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        footer {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 4rem 0 2rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-section p {
+            margin-bottom: 1rem;
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                margin-top: 1.5rem;
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero {
+                padding: 5rem 0;
+            }
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            section {
+                padding: 3rem 0;
+            }
+            .about-block, .contact-block {
+                padding: 2rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">CAN-TROL <span>Environmental</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Environmental Control Solutions</h2>
+            <p>Specialized environmental chambers for healthcare, pharmaceutical, and research applications</p>
+            <a href="#contact" class="btn">Contact Our Experts</a>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2>About Us</h2>
+        <div class="about-block">
+            <p>CAN-TROL Environmental systems is a leading supplier of controlled environmental rooms. With over 30 years of experience in the design, manufacture, installation, commission and service of specialized environmental chambers.</p>
+            <p>We service organizations in the healthcare, institutional, pharmaceutical, industrial, food sciences and research fields, including others who require effective and reliable stability chambers, environmental chambers, cold rooms and more.</p>
+        </div>
+<h1>Comprehensive Guide to Canada Clean Room Solutions</h1>
+
+    <p>
+      Maintaining a controlled environment is essential for industries where product quality, safety, and regulatory compliance are critical. A <a href="https://www.cantrolenvironmental.com/">canada clean room</a> provides a highly controlled space where environmental factors such as temperature, humidity, and particulate levels are strictly regulated. Clean rooms are widely used in pharmaceutical manufacturing, biotechnology, electronics, and food production, where even the smallest contamination can compromise product integrity. Investing in a clean room ensures precision, reliability, and adherence to stringent industry standards.
+    </p>
+        <img src="https://cantrolenvironmental.com/wp-content/uploads/2025/06/modern-cleanroom-with-observation-window-emergency-button-and-grey-epoxy-floor-finish.webp" alt="Can-Trol Environmental Team" class="about-img">
+<h2>Understanding Canada Clean Rooms</h2>
+    <p>
+      A Canada clean room is a specialized facility designed to maintain low levels of environmental pollutants such as dust, airborne microbes, and chemical vapors. These rooms are classified based on their cleanliness, measured by the number and size of particles per cubic meter of air. Clean rooms are equipped with advanced filtration systems, including HEPA and ULPA filters, to remove contaminants and maintain a controlled airflow. By creating a stable and clean environment, these rooms minimize the risk of contamination and ensure consistent product quality.
+    </p>
+
+    <h2>Applications Across Industries</h2>
+    <p>
+      Clean rooms are indispensable in a variety of sectors. In the pharmaceutical industry, they are used to manufacture sterile drugs, vaccines, and medical devices. Biotechnology companies rely on clean rooms for laboratory research, tissue culture, and genetic testing. Electronics manufacturers use these controlled environments to assemble semiconductors, circuit boards, and other sensitive components. Additionally, food processing facilities benefit from clean rooms by reducing contamination risks and extending the shelf life of perishable products. A Canada clean room provides the flexibility to meet the specific requirements of each industry while maintaining a high standard of cleanliness.
+    </p>
+
+    <h2>Key Features of Canada Clean Rooms</h2>
+    <p>
+      Modern clean rooms offer several critical features designed for optimal performance. These include modular construction for easy expansion, advanced air filtration systems, controlled temperature and humidity, and specialized lighting to enhance productivity. Many clean rooms are equipped with monitoring and data logging systems to ensure continuous compliance with industry regulations. Structural elements such as non-porous walls, ceiling panels, and flooring materials prevent contamination accumulation and simplify maintenance. Together, these features create an environment that supports sensitive manufacturing and research processes with minimal risk.
+    </p>
+
+    <h2>Importance of Clean Room Standards</h2>
+    <p>
+      Regulatory compliance is a primary reason organizations invest in clean rooms. Standards set by agencies such as ISO, FDA, and Health Canada dictate cleanliness levels, airflow requirements, and contamination control procedures. Adhering to these standards is essential for product safety, quality assurance, and certification. A Canada clean room allows companies to meet these requirements consistently, providing both internal confidence and external validation. Compliance ensures that products are safe for consumers and that organizations avoid costly penalties or recalls.
+    </p>
+
+    <h2>Benefits of Implementing a Canada Clean Room</h2>
+    <p>
+      Investing in a Canada clean room provides numerous advantages. First, it enhances product quality and consistency by reducing contamination risks. Second, it improves operational efficiency by maintaining controlled conditions that prevent manufacturing errors. Third, clean rooms ensure compliance with strict regulatory standards, which is critical in pharmaceutical, biotechnology, and electronics industries. Additionally, a properly designed clean room can be energy-efficient, reducing operational costs while maintaining optimal environmental control. Ultimately, these facilities contribute to safer, higher-quality products and improved business reputation.
+    </p>
+
+    <h2>Design Considerations for Clean Rooms</h2>
+    <p>
+      Designing a clean room requires careful planning to meet the specific needs of an industry. Key considerations include room classification, airflow design, filtration systems, temperature and humidity control, and space layout. Modular clean rooms offer flexibility and scalability, allowing businesses to adapt to evolving production requirements. Equipment placement, workflow design, and personnel movement are also critical to minimize contamination risks. Engaging with experienced clean room suppliers ensures that the facility meets industry standards while maximizing functionality and efficiency.
+    </p>
+
+    <h2>Maintenance and Operation</h2>
+    <p>
+      Maintaining a Canada clean room involves regular cleaning, equipment calibration, and air quality monitoring. Staff must follow strict protocols for gowning, entering, and exiting the clean room to prevent contamination. Scheduled maintenance of HVAC systems, filters, and environmental monitoring devices is essential to maintain optimal performance. Continuous training and adherence to standard operating procedures ensure that clean room operations remain consistent and reliable. By prioritizing maintenance and proper operation, businesses safeguard product integrity and maintain regulatory compliance.
+    </p>
+
+    <h2>Future Trends in Clean Room Technology</h2>
+    <p>
+      The clean room industry is evolving rapidly with the adoption of new technologies. Smart clean rooms now integrate sensors, IoT connectivity, and automated monitoring systems to optimize environmental control. Energy-efficient HVAC systems, advanced filtration solutions, and modular construction techniques improve sustainability and flexibility. Emerging industries, such as nanotechnology and personalized medicine, require even more precise environmental conditions, driving innovation in clean room design. By investing in modern clean rooms, companies can stay ahead of industry trends while ensuring operational excellence and product safety.
+    </p>
+
+    <h2>Conclusion</h2>
+    <p>
+      A Canada clean room is an essential investment for industries that require precise environmental control and contamination prevention. By providing regulated conditions, these facilities support product quality, safety, and regulatory compliance across sectors such as pharmaceuticals, biotechnology, electronics, and food production. With advanced features, reliable maintenance, and adherence to industry standards, clean rooms ensure consistent results, operational efficiency, and long-term reliability. Companies that implement high-quality clean rooms gain a competitive advantage, safeguarding both their products and reputation.
+    </p>
+
+    </section>
+
+    <section id="services" class="container">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-snowflake"></i>
+                <h3>Clean Rooms</h3>
+                <p>Controlled environments for sensitive manufacturing and research applications.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-temperature-low"></i>
+                <h3>Cool Rooms</h3>
+                <p>Precision temperature-controlled environments for various industries.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-flask"></i>
+                <h3>Environmental Chambers</h3>
+                <p>Custom chambers for precise environmental condition testing.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-clipboard-check"></i>
+                <h3>Stability Chambers</h3>
+                <p>Chambers designed for pharmaceutical stability testing.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-icicles"></i>
+                <h3>Walk-in Freezers</h3>
+                <p>Large-scale freezer solutions for industrial applications.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Canada Clean Room</h3>
+                <p>Nationwide solutions for clean room requirements.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Contact Us</h2>
+        <div class="contact-block">
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem; font-size: 1.2rem;">
+                Contact our team of experts for your environmental control needs
+            </p>
+            <div class="contact-info">
+                <p><strong>Phone:</strong> 905-415-8141</p>
+                <p><strong>Address:</strong> 391 Steelcase Rd W, #22 Markham, ON, L3R 3V9 Canada</p>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="tel:9054158141" class="btn">Call Now</a>
+            </div>
+        </div>
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2878.524719766091!2d-79.3600225!3d43.824217!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4d3667af10b19%3A0xbc05092b6cbe964!2sCan-Trol%20Environmental%20Systems%20Ltd.!5e0!3m2!1sen!2s!4v1749913590250!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Can-Trol</h3>
+                    <p>Leading supplier of controlled environmental rooms with over 30 years of experience in design, manufacture, and service.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Our Services</h3>
+                    <p>Clean Rooms</p>
+                    <p>Cool Rooms</p>
+                    <p>Environmental Chambers</p>
+                    <p>Stability Chambers</p>
+                    <p>Walk-in Freezers</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>391 Steelcase Rd W, #22</p>
+                    <p>Markham, ON, L3R 3V9</p>
+                    <p>Canada</p>
+                    <p>905-415-8141</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Can-Trol Environmental Systems Ltd. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
